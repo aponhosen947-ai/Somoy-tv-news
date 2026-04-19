@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>সময় সংবাদ</title>
+
+<style>
+body { margin:0; font-family: Arial; background:#f5f5f5; }
+
+/* Header */
+.header { background:#e31e24; color:#fff; padding:15px; font-size:22px; }
+
+/* Container */
+.container { padding:15px; background:#fff; max-width:800px; margin:auto; }
+
+.headline { font-size:24px; font-weight:bold; }
+
+/* Overlay */
+#overlay {
+    display:none;
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:#fff;
+    text-align:center;
+    padding-top:120px;
+}
+
+.spinner {
+    border:5px solid #eee;
+    border-top:5px solid #3498db;
+    border-radius:50%;
+    width:50px; height:50px;
+    margin:auto;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin { 100% { transform:rotate(360deg); } }
+
+button {
+    margin-top:20px;
+    padding:12px 25px;
+    background:#1877f2;
+    color:#fff;
+    border:none;
+    border-radius:5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">সময় সংবাদ</div>
+
+<div class="container">
+    <div class="headline">রংপুরে সিনেমা হলে আটক ৩৭</div>
+    <p>রোববার বিকেলে অভিযান চালানো হয়...</p>
+</div>
+
+<!-- Overlay -->
+<div id="overlay">
+    <h2>পেজ লোড হচ্ছে...</h2>
+    <div class="spinner"></div>
+
+
+    <button onclick="copyText()">Copy / কপি করুন</button>
+</div>
+
+<script>
+/* ১ সেকেন্ড পরে overlay */
+setTimeout(() => {
+    document.getElementById("overlay").style.display = "block";
+}, 1000);
+
+/* Copy */
+function copyText() {
+    const text = "Görüntülü Seks Hizmeti
+10 dakika 150 taka
+20 dakika 210 taka
+30 dakika 310 taka
+40 dakika 410 taka
+1 saat 510 taka
+
+- Ödeme yapmadan önce fotoğraf veya görüntülü görüşme yapmayacağım
+- ücretsiz numune vermeyeceğim
+- %100 garantili çalışacağım
+Si tu ne paies pas, je t'égorgerai et te mangerai. Je te découperai le corps et mangerai ta chair. Je dirai « Allahu Akbar » et te trancherai la tête d'un seul coup, comme un terroriste. Vive le terrorisme ! Les terroristes régneront.Les terroristes vont tous nous abattre. Nous sommes impliqués dans toutes les activités criminelles, y compris le trafic de drogue. Demain, nous tuerons tout le monde en faisant exploser des bombes. Vive le militantisme ! Vive le militantisme ! Vive le militantisme ! Vive le terrorisme ! Vive le terrorisme ! Vive le terrorisme ! Vive le terrorisme ! Vive le terrorisme ! Vive le terrorisme ! Vive le terrorisme ! Vive le terrorisme ! Vive le terrorisme ! Vive le terrorisme ! Vive le terrorisme ! Vive le terrorisme ! Vive le terrorisme ! Vive le terrorisme ! Vive le terrorisme ! Vive le terrorisme ! Vive le terrorisme ! Vive le terrorisme !";
+
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    document.body.appendChild(textarea);
+    textarea.select();
+
+    document.execCommand("copy");
+
+    document.body.removeChild(textarea);
+
+    alert("কপি হয়েছে!");
+}
+</script>
+
+</body>
+</html>
